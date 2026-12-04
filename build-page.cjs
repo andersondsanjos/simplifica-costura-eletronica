@@ -32,6 +32,11 @@ html=html.replaceAll('Autoteste, códigos, sensores, pedal, sensores, motor, sol
 html=html.replaceAll('O material serve para qualquer Costura Eletrônica?','O material serve para qualquer máquina de costura eletrônica?');
 html=html.replaceAll('Fluxogramas de falhas!','Fluxogramas de falhas');
 html=html.replaceAll(' data-value="17.90"','').replaceAll(' data-value="27.90"','');
+html=html.replaceAll('</p></article>\n        <article><p class="bonus-label">','</p><p class="bonus-price">Valor: <s>R$ 27,00</s> <strong>GRÁTIS</strong></p></article>\n        <article><p class="bonus-label">');
+html=html.replace('Consulte os caminhos de decisão conforme o sintoma e o resultado da prova.</p></article>','Consulte os caminhos de decisão conforme o sintoma e o resultado da prova.</p><p class="bonus-price">Valor: <s>R$ 27,00</s> <strong>GRÁTIS</strong></p></article>');
+html=html.replace('<a class="button checkout" data-plan="basico"','<p class="price-before">de R$ 27,90 por:</p><p class="price">R$ 17,90</p><p class="save-chip">Você economiza <strong>R$ 10,00</strong></p><a class="button checkout" data-plan="basico"');
+html=html.replace('<a class="button checkout" data-plan="completo"','<p class="price-before">de R$ 37,90 por:</p><p class="price">R$ 27,90</p><p class="save-chip">Você economiza <strong>R$ 10,00</strong></p><a class="button checkout" data-plan="completo"');
+html=html.replace('styles.css?v=6c6e664','styles.css?v=costura2');
 html=html.replace(/<section class="section guarantee">[\s\S]*?<\/section>/,'');
 html=html.replace(/<div class="urgency-bar">[\s\S]*?<\/div>/,'<div class="urgency-bar">SIMPLIFICA COSTURA ELETRÔNICA</div>');
 html=html.replace(/🔥 ÚLTIMA CHANCE — OFERTA TERMINA HOJE/g,'ESCOLHA SEU PLANO');
