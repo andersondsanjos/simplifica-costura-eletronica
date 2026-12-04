@@ -37,10 +37,9 @@ html=html.replace('Consulte os caminhos de decisão conforme o sintoma e o resul
 html=html.replace('<a class="button checkout" data-plan="basico"','<p class="price-before">de R$ 27,90 por:</p><p class="price">R$ 17,90</p><p class="save-chip">Você economiza <strong>R$ 10,00</strong></p><a class="button checkout" data-plan="basico"');
 html=html.replace('<a class="button checkout" data-plan="completo"','<p class="price-before">de R$ 37,90 por:</p><p class="price">R$ 27,90</p><p class="save-chip">Você economiza <strong>R$ 10,00</strong></p><a class="button checkout" data-plan="completo"');
 html=html.replace('styles.css?v=6c6e664','styles.css?v=costura2');
-html=html.replace(/<section class="section guarantee">[\s\S]*?<\/section>/,'');
+html=html.replace('o atlas e perceber que ele não faz sentido', 'o atlas e perceber que ele não faz sentido');
 html=html.replace(/<div class="urgency-bar">[\s\S]*?<\/div>/,'<div class="urgency-bar">SIMPLIFICA COSTURA ELETRÔNICA</div>');
 html=html.replace(/🔥 ÚLTIMA CHANCE — OFERTA TERMINA HOJE/g,'ESCOLHA SEU PLANO');
-html=html.replace(/<span class="popular">⚡ MAIS VENDIDO<\/span>/,'');
 html=html.replace(/<details><summary>Como funciona garantia e reembolso\?<\/summary>[\s\S]*?<\/details>/,'<details><summary>Como funcionam garantia e reembolso?</summary><p>As condições serão informadas no checkout.</p></details>');
 fs.writeFileSync('index.html',html);
 fs.writeFileSync('site-settings.js',"window.OFFER_TRACKING={offerName:'Simplifica Costura Eletrônica',metaPixelId:'',cashflowScriptUrl:'',cashflowOfferId:'',serverEventsEndpoint:'',checkouts:{basico:'',completo:''}};\n");
