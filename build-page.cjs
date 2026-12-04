@@ -10,7 +10,7 @@ for(const f of fs.readdirSync(path.join(product,'Vitrine'))) fs.copyFileSync(pat
 let html=fs.readFileSync(path.join(base,'index.html'),'utf8');
 const replacements=[
 ['Guia técnico de consulta para diagnóstico de Lava e Seca Inverter em campo.','Atlas visual de consulta para diagnóstico de máquinas de costura eletrônicas.'],
-['JÁ CONSERTA MÁQUINAS DE LAVAR CONVENCIONAIS, MAS <span>AINDA TRAVA QUANDO APARECE UMA LAVA E SECA INVERTER?</span>','JÁ CONSERTA MÁQUINAS DE COSTURA, MAS <span>TRAVA QUANDO APARECE UMA MÁQUINA ELETRÔNICA?</span>'],
+['JÁ CONSERTA MÁQUINAS DE LAVAR CONVENCIONAIS, MAS <span>AINDA TRAVA QUANDO APARECE UMA LAVA E SECA INVERTER?</span>','+200 MAPAS VISUAIS DE DIAGNÓSTICO PARA <span>MÁQUINAS DE COSTURA ELETRÔNICAS</span>'],
 ['O Facilita Lava e Seca Inverter organiza autotestes, códigos, componentes, desmontagem e validação em rotas de diagnóstico. Você identifica o aparelho, preserva o alerta e segue a sequência de verificações no atendimento.','O Simplifica Costura Eletrônica reúne rotas por modelo, código, sintoma e componente. Identifique a máquina, consulte a primeira prova e acompanhe o próximo passo conforme o resultado encontrado.'],
 ['bomba, sensor, válvula, motor, aquecimento ou secagem','pedal, sensor, motor, solenoide ou chicote'],
 ['bomba, válvulas, motor, aquecimento e secagem','pedal, sensores, motor, solenoides e placa'],
