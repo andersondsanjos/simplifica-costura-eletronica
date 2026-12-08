@@ -48,6 +48,6 @@ $response = curl_exec($curl);
 $status = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
 curl_close($curl);
 
-http_response_code($status >= 200 && $status < 300 ? 204 : 202);
+http_response_code($status >= 200 && $status < 300 ? 204 : 502);
 exit;
 
