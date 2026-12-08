@@ -4,8 +4,14 @@ declare(strict_types=1);
 // The credentials live one level above the web root, never in JavaScript or
 // in a public directory. Each domain has its own private config file.
 $configFile = dirname(__DIR__, 2) . '/private/meta-capi-config.php';
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !is_readable($configFile)) {
-    http_response_code(204);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    header('Allow: POST');
+    echo 'Método não permitido.';
+    exit;
+}
+if (!is_readable($configFile)) {
+    http_response_code(503);
     exit;
 }
 
@@ -44,3 +50,4 @@ curl_close($curl);
 
 http_response_code($status >= 200 && $status < 300 ? 204 : 202);
 exit;
+
