@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const config = window.OFFER_TRACKING || {};
   if (config.metaPixelId && typeof window.fbq === 'function') {
+    trackEvent('PageView', {});
     const viewContent = {
       content_name: config.offerName || 'Facilita Lava e Seca Inverter',
       content_category: 'Produto digital'
@@ -27,6 +28,19 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  const recordedDepths = new Set();
+  function recordScrollDepth() {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 100;
+    [25, 50, 75, 100].forEach((depth) => {
+      if (percent >= depth && !recordedDepths.has(depth)) {
+        recordedDepths.add(depth);
+        trackEvent('scroll_depth', { percent_scrolled: depth });
+      }
+    });
+  }
+  window.addEventListener('scroll', recordScrollDepth, { passive: true });
 });
 
 function withCampaignParameters(checkoutUrl) {
@@ -51,7 +65,10 @@ function cookie(name) {
 
 function trackEvent(eventName, data) {
   const eventId = trackingId(eventName);
-  if (typeof window.fbq === 'function') window.fbq('track', eventName, data, { eventID: eventId });
+  if (typeof window.fbq === 'function') {
+    const method = eventName === 'scroll_depth' ? 'trackCustom' : 'track';
+    window.fbq(method, eventName, data, { eventID: eventId });
+  }
 
   const endpoint = window.OFFER_TRACKING?.serverEventsEndpoint;
   if (!endpoint) return;
