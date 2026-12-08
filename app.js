@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (url) link.href = url;
     link.addEventListener('click', (event) => {
       if (url && typeof window.fbq === 'function') {
-        event.preventDefault();
         const checkoutEvent = {
           content_name: `${config.offerName || 'Facilita Lava e Seca Inverter'} — Plano ${link.dataset.plan}`,
           content_type: 'product',
@@ -25,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
           currency: 'BRL'
         };
         trackEvent('InitiateCheckout', checkoutEvent);
-        window.setTimeout(() => { window.location.assign(url); }, 180);
       }
     });
   });
@@ -34,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function withCampaignParameters(checkoutUrl) {
   if (!checkoutUrl) return '';
   const current = new URLSearchParams(window.location.search);
-  const allowed = ['utm_source', 'utm_campaign', 'utm_medium', 'utm_content', 'utm_term'];
+  const allowed = ['utm_source', 'utm_campaign', 'utm_medium', 'utm_content', 'utm_term', 'fbclid'];
   const destination = new URL(checkoutUrl);
   allowed.forEach((key) => {
     const value = current.get(key);
@@ -44,7 +42,7 @@ function withCampaignParameters(checkoutUrl) {
 }
 
 function trackingId(eventName) {
-  return `${eventName.toLowerCase()}_${crypto.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2)}`}`;
+  return `${eventName.toLowerCase()}_${globalThis.crypto?.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2)}`}`;
 }
 
 function cookie(name) {
